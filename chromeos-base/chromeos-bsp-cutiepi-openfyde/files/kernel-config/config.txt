@@ -1,0 +1,65 @@
+# Chromium OS for CutiePi (Raspberry Pi Compute Module 4)
+# Copyright (c) 2024 Fyde Innovations. All rights reserved.
+
+# Use of this source code is governed by a BSD-style license
+# that can be found in the LICENSE file.
+
+# The Raspberry Pi uses a configuration file instead of the
+# BIOS you would expect to find on a conventional PC. The
+# system configuration parameters, which would traditionally
+# be edited and stored using a BIOS, are stored instead in
+# this optional text file. This is read by the GPU before the
+# ARM CPU and Linux are initialised.
+
+# For more info:
+# https://www.raspberrypi.com/documentation/computers/config_txt.html
+
+
+#hdmi_drive=2
+#config_hdmi_boost=7
+disable_overscan=1
+dtparam=audio=on
+cma_lwm=16
+cma_hwm=32
+
+# Display mode - KMS with 512MB CMA for DSI panel support
+dtoverlay=vc4-kms-v3d-pi4,cma-512
+display_auto_detect=1
+disable_fw_kms_setup=1
+
+arm_64bit=1
+gpu_mem=256
+max_framebuffers=2
+kernel=kernel8_a.img
+disable_splash=1
+arm_boost=1
+
+# Camera via libcamera
+camera_auto_detect=1
+
+[cm4]
+# CutiePi tablet - CM4 specific settings
+# USB2 host mode on CM4 IO board
+dtoverlay=dwc2,dr_mode=host
+otg_mode=1
+avoid_warnings=2
+
+# I2C for touch controller
+dtparam=i2c_arm=on
+
+# MIPI DSI panel (ILI9881C / NWE080) + panel power GPIO
+dtoverlay=cutiepi-panel
+gpio=24=pu,dh,op
+
+# Disable unused second HDMI port
+dtoverlay=disable-hdmi2
+
+# MCU communication via UART1
+enable_uart=1
+dtoverlay=uart1
+
+# MPU6050 gyroscope/accelerometer on I2C5
+dtoverlay=i2c5,pins_10_11
+dtoverlay=mpu6050-i2c5,interrupt=27
+
+[all]

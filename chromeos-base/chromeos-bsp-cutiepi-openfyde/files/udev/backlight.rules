@@ -1,0 +1,10 @@
+# CutiePi backlight initialisation for ChromiumOS powerd.
+#
+# rpi_backlight probes after powerd has already started and scanned
+# /sys/class/backlight (due to PWM driver probe deferral). This rule:
+#   1. Opens brightness/bl_power to the 'power' user so powerd can write.
+#   2. Restarts powerd so it re-initialises backlight management now that
+#      rpi_backlight actually exists.
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="rpi_backlight", RUN+="/bin/chmod 0666 /sys/class/backlight/%k/brightness"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="rpi_backlight", RUN+="/bin/chmod 0666 /sys/class/backlight/%k/bl_power"
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="rpi_backlight", RUN+="/sbin/initctl restart powerd"

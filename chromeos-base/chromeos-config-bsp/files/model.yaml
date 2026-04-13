@@ -1,0 +1,11 @@
+# Copyright 2024 Fyde Innovations. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+device-config: &device_config
+  name: cutiepi-openfyde
+
+chromeos:
+  devices:
+    - skus:
+        - config: *device_config

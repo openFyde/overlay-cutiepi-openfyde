@@ -1,0 +1,1 @@
+coherent_pool=6M dwc_otg.lpm_enable=0 console=tty1 8250.nr_uarts=1 log_level=7 root=/dev/mmcblk0p3 rootfstype=ext2 rootwait ro cros_debug cros_secure chromiumos.allow_overlayfs
