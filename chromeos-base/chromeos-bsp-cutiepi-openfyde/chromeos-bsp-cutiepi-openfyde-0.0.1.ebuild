@@ -13,6 +13,7 @@ IUSE=""
 
 RDEPEND="
     chromeos-base/device-appid
+    chromeos-base/chromeos-bsp-rpi4-openfyde-base
 "
 
 DEPEND="${RDEPEND}"
